@@ -20,6 +20,7 @@ const qtyField = document.getElementById("card-quantity");
 const paperField = document.getElementById("card-paper");
 const colorField = document.getElementById("card-color");
 const priceLabel = document.getElementById("final-price");
+const previewImg = document.getElementById("preview");
 
 function fillOptions(field, list) {
     for (const name in list) {
@@ -39,6 +40,9 @@ function priceOf() {
 
 function redraw() {
     priceLabel.textContent = priceOf().toLocaleString("ru-RU");
+    
+    const fileName = colorField.value.replace("-", "_") + ".png";
+    previewImg.src = "assets/" + fileName;
 }
 
 fillOptions(paperField, PAPER);
